@@ -1,0 +1,55 @@
+services:
+  core:
+    image: ghcr.io/lijiabao9/wecom-pusher:latest
+    container_name: wecom-pusher-core
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # ==========================
+      # Webhook 通用配置
+      # ==========================
+      KEY: "YOUR_CUSTOM_KEY"
+      TIMEZONE: "Asia/Shanghai"
+
+      # ==========================
+      # 企业微信【多应用】配置
+      # ==========================
+      WECOM_CID: "YOUR_WECOM_CORPID"
+      # 传入 JSON 数组字符串，支持配置多个应用（index 对应 0, 1, 2...）
+      WECOM_APPS: '[{"id": 1000002, "secret": "YOUR_APP_SECRET_1"}, {"id": 1000003, "secret": "YOUR_APP_SECRET_2"}]'
+
+      # 应用消息重复检查（接口参数透传：0关闭，1开启）
+      APP_ENABLE_DUPLICATE_CHECK: 0
+      APP_DUPLICATE_CHECK_INTERVAL: 1800
+
+      # ==========================
+      # 企业微信【多机器人】配置
+      # ==========================
+      # 传入多个机器人的 key，用英文逗号分隔（index 对应 0, 1, 2...）
+      WECOM_ROBOTS: "YOUR_ROBOT_KEY_1,YOUR_ROBOT_KEY_2"
+
+      # ==========================
+      # 全局默认接收人/艾特列表
+      # ==========================
+      # 逗号分隔。应用消息为空时回落到此（再为空则@all）；机器人消息为空时群内全员可见但不强提醒
+      WECOM_TOUSER_DEFAULT: "UserId1,UserId2"
+
+      # ==========================
+      # Redis 缓存配置
+      # ==========================
+      REDIS_ON: "true"
+      REDIS_HOST: "redis"
+      REDIS_PORT: 6379
+      REDIS_EXPIRED: 7000
+      REDIS_KEY_PREFIX: "wecom_access_token:"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: wecom-pusher-redis
+    restart: unless-stopped
+    volumes:
+      # 使用当前目录下的 redis_data 目录进行数据持久化，方便备份与迁移
+      - ./redis_data:/data
