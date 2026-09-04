@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+test
+redis_data
+*.md
+LICENSE
+docker-compose.yml
+.gitignore

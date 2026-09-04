@@ -9,8 +9,8 @@ services:
       # ==========================
       # Webhook 通用配置
       # ==========================
-      KEY: "YOUR_CUSTOM_KEY"
-      TIMEZONE: "Asia/Shanghai"
+      API_KEY: "YOUR_CUSTOM_KEY"
+      TZ: "Asia/Shanghai"
 
       # ==========================
       # 企业微信【多应用】配置

@@ -2,8 +2,8 @@
 // ==========================
 // 配置（支持环境变量，多应用与多机器人）
 // ==========================
-define('KEY', getenv('KEY') ?: 'set_a_key');
-define('TIMEZONE', getenv('TIMEZONE') ?: 'Asia/Shanghai');
+define('API_KEY', getenv('API_KEY') ?: 'set_a_key');
+define('TZ', getenv('TZ') ?: 'Asia/Shanghai');
 
 // 企业微信【全局企业ID】
 define('WECOM_CID', getenv('WECOM_CID') ?: '');
@@ -34,7 +34,7 @@ define('REDIS_KEY_PREFIX', getenv('REDIS_KEY_PREFIX') ?: 'wecom_access_token:');
 // ==========================
 // 路由与入口
 // ==========================
-date_default_timezone_set(TIMEZONE);
+date_default_timezone_set(TZ);
 header('Content-Type: application/json; charset=UTF-8');
 
 // 解析路由路径
@@ -67,7 +67,7 @@ if ($method === 'POST') {
 }
 
 // 鉴权
-if (empty($params['key']) || $params['key'] !== KEY) {
+if (empty($params['key']) || $params['key'] !== API_KEY) {
     respond(401, 'unauthorized', 'invalid or missing key');
 }
 
